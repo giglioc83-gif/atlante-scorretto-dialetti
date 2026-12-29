@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“Va’ in mona” e i suoi fratelli | OraBuca</title>
+<meta name="description" content="Atlante scorretto dei dialetti italiani. Un giochino di OraBuca.">
+<meta property="og:title" content="“Va’ in mona” e i suoi fratelli">
+<meta property="og:description" content="Atlante scorretto dei dialetti italiani. Un giochino di OraBuca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#a8d6cd;--leva:#11736a;--inchiostro:#062b2b;--pomello:#e6f8f2;--carta:#ffffff;--tenue:#0b3b3a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--fondo);color:var(--inchiostro);font:400 1.0625rem/1.5 Overpass,"Trebuchet MS",sans-serif;padding:clamp(1.25rem,4vw,3rem) 1.25rem 3rem}
+main,footer{max-width:46rem;margin:0 auto}
+a{color:inherit}
+h1{font-weight:900;font-size:clamp(2.1rem,7vw,3.5rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.sotto{font-weight:600;font-size:1.2rem;margin-top:.5rem}
+.intro{max-width:36rem;margin:1.25rem 0 2rem}
+.intro p+p{margin-top:.6rem}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--inchiostro);outline-offset:3px}
+
+/* rulli */
+.rulli{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.rullo label.nome{display:block;font-weight:800;margin-bottom:.35rem}
+.finestra{position:relative;height:3.75rem;background:var(--carta);border:3px solid var(--inchiostro);border-radius:.5rem;overflow:hidden}
+.finestra select{appearance:none;width:100%;height:100%;border:0;background:transparent;padding:.2rem 2.2rem 0 .9rem;font-weight:800;font-size:1.125rem;text-overflow:ellipsis;cursor:pointer}
+.finestra select:focus-visible{outline-offset:-5px}
+.finestra::after{content:"";position:absolute;right:1rem;top:50%;width:.55rem;height:.55rem;border:solid var(--inchiostro);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.finestra.gira select{opacity:0}
+.nastro{position:absolute;inset:0 0 auto;background:var(--carta);z-index:1}
+.nastro div{height:3.4rem;padding:.2rem .9rem 0;display:flex;align-items:center;font-weight:800;font-size:1.125rem;line-height:1.1}
+
+/* leva */
+.leva{position:relative;width:100%;min-height:4.25rem;margin:1.25rem 0 2rem;border:3px solid var(--inchiostro);border-radius:3rem;background:var(--leva);color:var(--carta);font-weight:900;font-size:1.25rem;padding:.35rem 4.5rem .1rem}
+.leva::before{content:"";position:absolute;left:.4rem;top:50%;width:2.9rem;height:2.9rem;margin-top:-1.45rem;border-radius:50%;background:var(--pomello);border:3px solid var(--inchiostro);transition:left .45s cubic-bezier(.5,0,.3,1)}
+.leva:hover::before{left:.9rem}
+.leva.tirata::before{left:calc(100% - 3.3rem)}
+.leva:disabled{cursor:wait}
+
+/* cartello */
+.cartello{position:relative;overflow:hidden;background:var(--carta);border:5px solid var(--inchiostro);border-radius:1rem;min-height:13rem;padding:1.5rem clamp(1rem,4vw,2rem);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform-origin:top}
+.cartello .luogo{font-weight:600;font-size:1.05rem}
+.cartello .detto{font-weight:900;line-height:1.08;letter-spacing:-.02em;font-size:clamp(2.4rem,10vw,4.75rem);overflow-wrap:break-word;max-width:100%;text-wrap:balance}
+.cartello .detto.medio{font-size:clamp(1.9rem,6.6vw,3.1rem)}
+.cartello .detto.lungo{font-size:clamp(1.45rem,4.8vw,2.2rem);line-height:1.15}
+.cartello .attesa{font-weight:600;font-size:1.25rem}
+.cartello.arriva{animation:arriva .45s cubic-bezier(.2,1.3,.5,1)}
+@keyframes arriva{from{transform:perspective(700px) rotateX(-75deg)}}
+.dati{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;margin-top:1.5rem;font-size:1.15rem}
+.dati dt{font-weight:800}
+.bollino{margin-top:1.25rem;padding:.75rem 1rem .6rem;border:3px dashed var(--inchiostro);border-radius:.5rem;font-weight:600}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.b{min-height:2.9rem;padding:.55rem 1.15rem .4rem;border:3px solid var(--inchiostro);border-radius:.5rem;background:var(--carta);font-weight:800;text-align:left;text-decoration:none;display:inline-block}
+.b:hover{background:var(--inchiostro);color:var(--carta)}
+.b.pieno{background:var(--inchiostro);color:var(--carta)}
+.b.pieno:hover{background:var(--carta);color:var(--inchiostro)}
+.esito{font-weight:600;margin-top:1rem}
+footer{margin-top:3.5rem;padding-top:1.25rem;border-top:3px solid var(--inchiostro);font-size:.98rem}
+footer p{max-width:38rem}footer p+p{margin-top:.6rem}footer .azioni{margin-top:1.1rem}footer .esito:empty{margin:0}footer>p:last-child{margin-top:1.5rem}
+@media(max-width:33rem){.rulli{grid-template-columns:1fr}.leva{font-size:1.1rem;padding-inline:3.7rem;line-height:1.2}.finestra select,.nastro div{font-size:1rem}.dati{grid-template-columns:1fr;gap:0}.dati dd{margin-bottom:.75rem}.b{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>“Va’ in mona” e i suoi fratelli</h1>
+  <p class="sotto">Atlante scorretto dei dialetti italiani</p>
+  <div class="intro">
+    <p>Ti trasferisci in un’altra città e il primo giorno impari dov’è il supermercato. Il secondo, come ci si manda a quel paese. Da lì in poi, sei di casa.</p>
+    <p>Scegli una regione, o lascia fare alla sorte. Tira la leva e porta a casa un’espressione da usare con prudenza.</p>
+  </div>
+
+  <div class="rulli">
+    <div class="rullo"><label class="nome" for="dove">Dove</label>
+      <div class="finestra"><select id="dove"></select></div></div>
+    <div class="rullo"><label class="nome" for="cosa">Cosa</label>
+      <div class="finestra"><select id="cosa"></select></div></div>
+  </div>
+  <button class="leva" id="leva" type="button">Tira</button>
+
+  <section id="risultato" aria-label="Come si dice">
+    <div class="cartello" id="cartello" aria-live="polite"><p class="attesa">Come si dice</p></div>
+    <div id="sotto" hidden>
+      <dl class="dati" id="dati"><dt>Vuol dire</dt><dd id="vuoldire"></dd><dt>Usalo</dt><dd id="usalo"></dd></dl>
+      <p class="bollino" id="bollino">Voce di corridoio. Ce l’hanno raccontata così: confermi?</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Le espressioni sono state raccolte in rete da un’intelligenza artificiale che (come ormai dovresti sapere) può sbagliare.</p>
+  <p>Per ogni obiezione scrivimi. Se nella tua città non si dice così o se hai un’espressione ancora più colorita per dire la stessa cosa, segnalamelo. E se a casa tua si impreca in romeno, arabo, albanese, ucraino o in qualsiasi altra lingua, insegnami qualcosa.</p>
+  <div class="azioni">
+    <button class="b pieno" id="meglio" type="button" aria-expanded="false" aria-controls="come">Dillo meglio</button>
+    <button class="b" id="condividi-gioco" type="button">Condividi il gioco</button>
+  </div>
+  <div class="azioni" id="come" hidden>
+    <a class="b" id="mail" href="#">Scrivimi una mail</a>
+    <a class="b" id="commenti" href="#" target="_blank" rel="noopener">Lascia un commento</a>
+  </div>
+  <p class="esito" id="copiato-gioco" role="status"></p>
+  <p>Un giochino di <a href="https://orabuca.substack.com">OraBuca</a>.</p>
+</footer>
+
+<script>
+/* ===== DA CONTROLLARE =====
+   COMMENTI: quando il numero è pubblicato, incolla qui il suo indirizzo seguito da /comments */
+const COMMENTI = "https://orabuca.substack.com";
+const MAIL = "orabuca@substack.com";
+/* ========================== */
+
+const SCHEDE = [
+  {"id": "tete-doignon", "r": "Valle d’Aosta", "e": "Tête d’oignon", "v": "Testa di cipolla: persona cocciuta", "u": "Con chi piange, ma non cambia idea", "c": "Insulti", "b": true},
+  {"id": "la-po-totte-le-dzeleunne-a-dzocque", "r": "Valle d’Aosta", "e": "L’a po totte le dzeleunne a dzocque", "v": "Non ha tutte le galline sul posatoio: gli manca una rotella", "u": "Quando “è un tipo particolare” non rende l’idea", "c": "Insulti", "b": false},
+  {"id": "va-te-feye-voueunde", "r": "Valle d’Aosta", "e": "Va te féye voueunde!", "v": "Vai a farti ungere: un congedo bonario", "u": "Con chi ti sta simpatico, ma altrove", "c": "Insulti", "b": false},
+  {"id": "fafioche", "r": "Piemonte", "e": "Fafioché", "v": "Uno che fa nevicare: parla molto e non conclude niente", "u": "In riunione, a scelta", "c": "Insulti", "b": false},
+  {"id": "piciu", "r": "Piemonte", "e": "Piciu", "v": "Alla lettera è il cazzo, ma si usa per dare della testa di cazzo", "u": "Con chi ti spiega il tuo lavoro", "c": "Insulti", "b": false},
+  {"id": "boja-fauss", "r": "Piemonte", "e": "Bòja fàuss!", "v": "Boia falso: stupore o rabbia", "u": "Quando apri la bolletta, ma ci tieni alle buone maniere", "c": "Insulti", "b": false},
+  {"id": "me-ne-batto-u-belin-in-sci-scheuggi", "r": "Liguria", "e": "Me ne batto ù belin in sci scheuggi", "v": "Me ne sbatto il cazzo sugli scogli: me ne frego al massimo grado", "u": "Quando “non mi interessa” è troppo poco", "c": "Allusioni sessuali", "b": false},
+  {"id": "belinon", "r": "Liguria", "e": "Belinon", "v": "Tontolone, spesso detto con affetto. Si pronuncia “belinùn”", "u": "Con l’amico che ha comprato il corso del fuffaguru", "c": "Insulti", "b": false},
+  {"id": "a-belin-de-can", "r": "Liguria", "e": "A belin de can", "v": "A cazzo di cane: si dice di una cosa fatta male", "u": "Davanti al file “definitivo_ultimo_v7”", "c": "Insulti", "b": false},
+  {"id": "va-a-bagg-a-sona-lorghen", "r": "Lombardia", "e": "Và a Bagg a sonà l’òrghen", "v": "Vai a Baggio a suonare l’organo, che secondo la tradizione era solo dipinto", "u": "Per assegnare un task impossibile", "c": "Insulti", "b": false},
+  {"id": "va-a-ciapa-i-ratt", "r": "Lombardia", "e": "Và a ciapà i ratt!", "v": "Vai a prendere i topi: levati di torno", "u": "Con chi ti propone una call alle 18", "c": "Insulti", "b": false},
+  {"id": "te-ghe-ciapa-la-vaca-per-i-ball", "r": "Lombardia", "e": "Te ghè ciapà la vaca per i ball", "v": "Hai preso la vacca per le palle: stai facendo la cosa al contrario", "u": "Con chi parte dalle slide e poi cerca l’idea", "c": "Insulti", "b": false},
+  {"id": "te-ghai-na-facia-da-mona-che-consola", "r": "Trentino-Alto Adige", "e": "Te g’hai na facia da mona che consola", "v": "Credevo di essere il più mona di tutti, poi ho visto te", "u": "Con chi ti fa sentire intelligente", "c": "Insulti", "b": false},
+  {"id": "te-sei-propri-rot-en-cul", "r": "Trentino-Alto Adige", "e": "Te séi propri rot en cùl", "v": "Sei proprio rotto in culo: hai una fortuna sfacciata", "u": "Con chi trova parcheggio sotto casa", "c": "Insulti", "b": false},
+  {"id": "ma-devo-meterve-la-merda-soto-al-cul-per", "r": "Trentino-Alto Adige", "e": "Ma devo méterve la merda soto al cùl per fàrve cagar?", "v": "Si dice a chi non muove un dito finché non glielo ordinano", "u": "Al terzo sollecito", "c": "Insulti", "b": false},
+  {"id": "va-in-mona", "r": "Veneto", "e": "Va’ in mona", "v": "La mona è l’organo femminile. Si usa per mandare a quel paese, ma anche tra amici", "u": "Sempre", "c": "Insulti", "b": false},
+  {"id": "va-remengo", "r": "Veneto", "e": "Va remengo", "v": "Vai in malora", "u": "Al vaporetto che ti parte davanti", "c": "Insulti", "b": false},
+  {"id": "co-ea-merda-monta-in-scagno-o-ea-fa-spus", "r": "Veneto", "e": "Co ea merda monta in scagno, o ea fa spussa o ea fa danno", "v": "Quando la merda sale in cattedra, o puzza o fa danni", "u": "Il giorno delle promozioni", "c": "Perle di saggezza popolare", "b": true},
+  {"id": "cemut-le-bighe-cjalde-ma-flape", "r": "Friuli-Venezia Giulia", "e": "Cemût le bighe? Cjalde ma flape", "v": "Come sta l’uccello? Caldo ma moscio. Vale “come va?”, “bene, grazie”", "u": "Al posto di “tutto bene, e tu?”", "c": "Allusioni sessuali", "b": false},
+  {"id": "ie-dure-vele-flape-ma-ie-plui-dure-vele", "r": "Friuli-Venezia Giulia", "e": "Iè dure vele flape ma iè plui dure vele dure e no savè dulà metile", "v": "È dura averlo moscio, ma è più dura averlo duro e non sapere dove metterlo", "u": "Quando qualcuno si lamenta di essere single", "c": "Allusioni sessuali", "b": true},
+  {"id": "tu-as-plui-cul-che-sintiment", "r": "Friuli-Venezia Giulia", "e": "Tu as plui cul che sintiment", "v": "Hai più culo che cervello", "u": "Con chi vince senza aver capito le regole", "c": "Insulti", "b": true},
+  {"id": "soccmel", "r": "Emilia-Romagna", "e": "Sócc’mel!", "v": "Succhiamelo, ma ormai esprime qualunque sentimento", "u": "Come una virgola", "c": "Allusioni sessuali", "b": false},
+  {"id": "pataca", "r": "Emilia-Romagna", "e": "Pataca", "v": "Sciocco che si dà delle arie, detto spesso con affetto", "u": "Con chi fa il figo e inciampa", "c": "Insulti", "b": false},
+  {"id": "i-furb-i-scriv-e-i-pataca-i-lez", "r": "Emilia-Romagna", "e": "I furb i scriv, e i pataca i lez", "v": "I furbi scrivono e i patacca leggono", "u": "In fondo a una newsletter", "c": "Perle di saggezza popolare", "b": true},
+  {"id": "tu-faresti-gattare-anche-un-cignale", "r": "Toscana", "e": "Tu faresti gattare anche un cignale!", "v": "Faresti vomitare anche un cinghiale: sei brutto forte", "u": "Mai al primo appuntamento", "c": "Insulti", "b": true},
+  {"id": "bischero", "r": "Toscana", "e": "Bischero", "v": "Ingenuo che si crede furbo. Alla lettera, il legnetto che tende le corde degli strumenti", "u": "Con te stesso, dopo aver cliccato su “accetta tutto”", "c": "Insulti", "b": false},
+  {"id": "tu-hai-la-bottega-aperta", "r": "Toscana", "e": "Tu hai la bottega aperta", "v": "Hai la patta dei pantaloni aperta", "u": "Prima della presentazione, non dopo", "c": "Allusioni sessuali", "b": false},
+  {"id": "chi-va-a-letto-che-je-rode-l-culo-salza", "r": "Umbria", "e": "Chi va a letto che je rode ’l culo, s’alza che je puzza ’l deto", "v": "Chi va a letto col prurito al culo si alza col dito che puzza: i problemi ignorati ritornano", "u": "Al posto della terapia", "c": "Perle di saggezza popolare", "b": true},
+  {"id": "ma-che-dormi-da-piedi", "r": "Umbria", "e": "Ma che dormi da piedi?", "v": "Dormi dalla parte dei piedi? Si dice a chi non è molto sveglio", "u": "Prima del caffè, o al posto del caffè", "c": "Insulti", "b": false},
+  {"id": "esse-tutto-n-culo-e-n-par-de-brache", "r": "Umbria", "e": "Esse’ tutto ’n culo e ’n par de brache", "v": "Essere tutto un culo e un paio di calzoni: avere una gran confidenza", "u": "Con i colleghi che pranzano sempre insieme", "c": "Insulti", "b": true},
+  {"id": "porti-la-capoccia-pe-sparti-le-recchie", "r": "Marche", "e": "Porti la capoccia pe spartì le ’recchie", "v": "La testa ti serve solo a dividere le orecchie", "u": "Con chi risponde senza aver letto la mail", "c": "Insulti", "b": false},
+  {"id": "parla-quanno-piscia-le-gajine", "r": "Marche", "e": "Parla quanno piscia le gajine", "v": "Parla quando pisciano le galline: stai zitto", "u": "Con chi inizia con “non sono un esperto, però”", "c": "Insulti", "b": false},
+  {"id": "ma-va-a-muri-mmaitu", "r": "Marche", "e": "Ma va a murì’ ’mmaitu", "v": "Vai a morire ammazzato", "u": "Con chi ti sveglia col trapano di domenica", "c": "Insulti", "b": false},
+  {"id": "li-mortacci-tua", "r": "Lazio", "e": "Li mortacci tua", "v": "I tuoi parenti morti: un’offesa, ma anche ammirazione", "u": "Per insultare o fare i complimenti", "c": "Insulti", "b": false},
+  {"id": "te-do-li-schiaffi-a-due-a-due-finche-nun", "r": "Lazio", "e": "Te do li schiaffi a due a due finché nun diventeno dispari", "v": "Una quantità di schiaffi matematicamente infinita", "u": "Con chi ti dice “calmati”", "c": "Insulti", "b": false},
+  {"id": "chai-na-sfiga-tarmente-granne-che-se-te", "r": "Lazio", "e": "C’hai ’na sfiga tarmente granne che se te casca ’r cazzo te rimbarza ’n culo", "v": "Se ti cade il cazzo, ti rimbalza in culo: non sei fortunatissimo", "u": "Quando Mercurio retrogrado non basta a spiegare", "c": "Allusioni sessuali", "b": false},
+  {"id": "frechete", "r": "Abruzzo", "e": "Frechete!", "v": "Stupore, nel bene e nel male", "u": "Davanti al conto del ristorante", "c": "Insulti", "b": false},
+  {"id": "chisciccise", "r": "Abruzzo", "e": "Chisciccìse", "v": "Che tu possa essere ucciso, ma vale “accidenti a te”", "u": "Con i nipoti, volendogli bene", "c": "Insulti", "b": false},
+  {"id": "frichete-la-viste", "r": "Abruzzo", "e": "Frichete la viste", "v": "Fregati la vista: fatti i fatti tuoi", "u": "Con chi legge il tuo telefono in tram", "c": "Insulti", "b": true},
+  {"id": "scelato", "r": "Molise", "e": "Scelàto", "v": "Senza sale: cretino", "u": "Con chi non capisce le battute", "c": "Insulti", "b": true},
+  {"id": "nnt-torc", "r": "Molise", "e": "N’n’t torc", "v": "Non ti torcere: non te la tirare", "u": "Con chi firma le mail con tre titoli", "c": "Insulti", "b": true},
+  {"id": "tiemb-de-vierne-e-cure-de-criature-ne-pu", "r": "Molise", "e": "Tiemb de vierne e cure de criature: ne può mié sctà sicure!", "v": "Tempo d’inverno e culo di neonato: non puoi mai stare tranquillo", "u": "Quando il cliente dice “ultima modifica”", "c": "Perle di saggezza popolare", "b": true},
+  {"id": "chiachiello", "r": "Campania", "e": "Chiachiello", "v": "Inaffidabile e inconcludente, forte solo a parole", "u": "Con chi dice “ci aggiorniamo”", "c": "Insulti", "b": false},
+  {"id": "cazzimma", "r": "Campania", "e": "Cazzimma", "v": "Furbizia cinica, cattiveria gratuita o, a seconda dei casi, un complimento", "u": "Con chi prende l’ultima fetta e poi chiede se la volevi", "c": "Insulti", "b": false},
+  {"id": "pure-o-cazzo-e-piccerillo-e-po-se-fa-gru", "r": "Campania", "e": "Pure ’o cazzo è piccerillo e po’ se fa gruosse", "v": "Anche il cazzo è piccolino e poi cresce: abbi pazienza", "u": "A chi si lamenta dei primi dieci iscritti", "c": "Allusioni sessuali", "b": true},
+  {"id": "sorte-de-tremone", "r": "Puglia", "e": "Sorte de tremone", "v": "Gran coglione. Il “trmon” è una sega", "u": "Con chi parcheggia in doppia fila", "c": "Insulti", "b": false},
+  {"id": "muezzecalacirt", "r": "Puglia", "e": "Muèzzecalacirt", "v": "Uno che morde le lucertole: furbo, da tenere d’occhio", "u": "Con chi “ti fa un favore”", "c": "Insulti", "b": false},
+  {"id": "sta-pparle-o-sta-mmuve-le-recchie", "r": "Puglia", "e": "St’á pparle o st’á mmùve le récchie?", "v": "Stai parlando o muovendo le orecchie? Cioè: dici sul serio?", "u": "Quando ti propongono di farlo gratis, per la visibilità", "c": "Insulti", "b": true},
+  {"id": "la-cidd-bogn-u-litt-i-u-chil-ho-ave-u-cu", "r": "Basilicata", "e": "La cidd bogn u litt i ’u chìl ho avè ’u cupr", "v": "Il cazzo bagna il letto e il culo prende le botte", "u": "Quando paghi per l’errore di un collega", "c": "Perle di saggezza popolare", "b": false},
+  {"id": "effess", "r": "Basilicata", "e": "Effèss!", "v": "Come “ammazza” o “minchia”", "u": "Quando il treno arriva in orario", "c": "Insulti", "b": false},
+  {"id": "ci-savonde-sile-sile-na-mmele-monghe-ne", "r": "Basilicata", "e": "Ci s’avondë silë silë na mmelë monghë në fasilë", "v": "Chi si vanta da solo non vale nemmeno un fagiolo", "u": "Sotto un post che inizia con “sono onorato”", "c": "Perle di saggezza popolare", "b": true},
+  {"id": "u-piritu-du-previti-non-po-puzza", "r": "Calabria", "e": "U piritu du previti non po’ puzzà", "v": "La scoreggia del prete non può puzzare: i potenti non si criticano", "u": "Dopo la mail dell’amministratore delegato", "c": "Perle di saggezza popolare", "b": false},
+  {"id": "ncul-a-quantu-nnai", "r": "Calabria", "e": "’Ncul a quantu nnai!", "v": "In culo a quanti ne hai: a quel paese tu e tutti i parenti", "u": "Quando uno solo non basta", "c": "Insulti", "b": false},
+  {"id": "minchia", "r": "Sicilia", "e": "Minchia!", "v": "L’organo maschile, ma anche meraviglia, disprezzo e tutto quello che c’è in mezzo", "u": "Al posto della punteggiatura", "c": "Allusioni sessuali", "b": false},
+  {"id": "camurria", "r": "Sicilia", "e": "Camurria", "v": "Grossa scocciatura. Viene da “gonorrea”", "u": "Per qualsiasi pratica che richieda lo SPID", "c": "Insulti", "b": false},
+  {"id": "suca", "r": "Sicilia", "e": "Suca", "v": "Succhia: stizza, dissenso, goliardia o fine della discussione", "u": "Quando hai finito gli argomenti", "c": "Allusioni sessuali", "b": false},
+  {"id": "mince-cuaddu-ti-coddidi", "r": "Sardegna", "e": "Minc’e cuaddu ti coddidi", "v": "Che un cazzo di cavallo ti fotta", "u": "Solo se corri veloce", "c": "Allusioni sessuali", "b": false},
+  {"id": "giai-ses-pagu-scimpru", "r": "Sardegna", "e": "Giai ses pagu scimpru", "v": "Già sei poco scemo: sei scemo forte", "u": "Con chi ha messo “rispondi a tutti”", "c": "Insulti", "b": false},
+  {"id": "taccappiu-i-spius-de-concas-ai-spius-de", "r": "Sardegna", "e": "Taccappiu i spius de concas ai spius de cullu", "v": "Ti lego i capelli ai peli del culo", "u": "Con chi ti dice “sorridi”", "c": "Insulti", "b": true}
+];
+
+const REGIONI = [...new Set(SCHEDE.map(s => s.r))];
+const CATEGORIE = ["Insulti","Allusioni sessuali","Perle di saggezza popolare"];
+const ATTESE = ["Consultiamo gli anziani del bar…","Chiediamo a uno che sta parcheggiando…","Svegliamo la nonna…"];
+const $ = id => document.getElementById(id);
+const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const caso = a => a[Math.floor(Math.random() * a.length)];
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+let attuale = null, visti = [];
+
+
+function riempi(sel, voci){
+  sel.add(new Option("🎲 A caso", ""));
+  voci.forEach(v => sel.add(new Option(v, v)));
+}
+riempi($("dove"), REGIONI); riempi($("cosa"), CATEGORIE);
+// un rullo su "A caso" mostra che cosa è uscito, ma continua a girare
+const uscito = (k, v) => { $(k).options[0].text = "🎲 " + v; };
+
+// scelto un rullo, l’altro offre solo le combinazioni che esistono
+function filtra(){
+  for (const [k, campo, altro, c2] of [["dove","r","cosa","c"],["cosa","c","dove","r"]])
+    for (const o of $(k).options) o.disabled = !!o.value && !!$(altro).value && !SCHEDE.some(s => s[campo] === o.value && s[c2] === $(altro).value);
+}
+for (const k of ["dove","cosa"]) $(k).addEventListener("change", () => { if (!$(k).value) uscito(k, "A caso"); filtra(); });
+
+function gira(k, voci, finale, ms){
+  if (calmo) return Promise.resolve();
+  const f = $(k).parentElement, n = document.createElement("div");
+  n.className = "nastro"; n.setAttribute("aria-hidden", "true");
+  const lista = [...Array.from({length: 16}, () => caso(voci)), finale];
+  lista.forEach(v => { const d = document.createElement("div"); d.textContent = v; n.append(d); });
+  f.append(n); f.classList.add("gira");
+  const h = n.firstChild.getBoundingClientRect().height;
+  return n.animate([{transform:"translateY(0)"},{transform:`translateY(${-h * (lista.length - 1)}px)`}],
+    {duration: ms, easing: "cubic-bezier(.15,.6,.25,1)", fill: "forwards"}).finished.then(() => { n.remove(); f.classList.remove("gira"); });
+}
+
+async function tira(){
+  const fd = $("dove").value, fc = $("cosa").value;
+  const mazzo = SCHEDE.filter(s => (!fd || s.r === fd) && (!fc || s.c === fc));
+  let nuove = mazzo.filter(s => !visti.includes(s.id));
+  if (!nuove.length) { visti = visti.filter(id => !mazzo.some(s => s.id === id)); nuove = mazzo.filter(s => s !== attuale); }
+  // prima si estrae la regione, poi la scheda
+  const p = nuove.length ? nuove : mazzo, r = caso([...new Set(p.map(x => x.r))]), s = caso(p.filter(x => x.r === r));
+  const leva = $("leva"); leva.disabled = true; leva.classList.add("tirata");
+  $("sotto").hidden = true;
+  const c = $("cartello"); c.classList.remove("arriva");
+  c.replaceChildren(para("attesa", caso(ATTESE)));
+  c.scrollIntoView({block: "nearest", behavior: calmo ? "auto" : "smooth"});
+  const giri = [];
+  if (!fd) giri.push(gira("dove", REGIONI, "🎲 " + s.r, 1100));
+  if (!fc) giri.push(gira("cosa", CATEGORIE, "🎲 " + s.c, 1600));
+  if (!fd) uscito("dove", s.r);
+  if (!fc) uscito("cosa", s.c);
+  await Promise.all([...giri, pausa(calmo ? 0 : 1200)]);
+  visti.push(s.id); mostra(s); history.replaceState(null, "", "#" + s.id);
+  leva.disabled = false; leva.classList.remove("tirata");
+  leva.textContent = "Un altro, che questo non basta";
+}
+
+function para(classe, testo){ const p = document.createElement("p"); p.className = classe; p.textContent = testo; return p; }
+
+function mostra(s){
+  attuale = s;
+  const c = $("cartello"), l = s.e.length;
+  c.replaceChildren(para("luogo", s.r), para("detto" + (l > 38 ? " lungo" : l > 13 ? " medio" : ""), s.e));
+  c.classList.add("arriva"); $("sotto").hidden = false;
+  $("vuoldire").textContent = s.v; $("usalo").textContent = s.u;
+  $("bollino").hidden = !s.b;
+}
+
+$("leva").onclick = tira;
+
+async function condividi(testo, url, avviso, copiato){
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({text: testo, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(testo + " " + url); $(avviso).textContent = copiato; }
+  catch { $(avviso).textContent = testo + " " + url; }
+}
+const PAGINA = location.href.split("#")[0];
+$("condividi-gioco").onclick = () => condividi("“Va’ in mona” e i suoi fratelli: atlante scorretto dei dialetti italiani, in forma di slot machine.", PAGINA, "copiato-gioco", "Link copiato.");
+
+$("commenti").href = COMMENTI;
+$("meglio").onclick = () => { const c = $("come"); c.hidden = !c.hidden; $("meglio").setAttribute("aria-expanded", String(!c.hidden)); };
+$("mail").onclick = () => {
+  const oggetto = "Dillo meglio" + (attuale ? ": " + attuale.e + " (" + attuale.r + ")" : "");
+  $("mail").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(oggetto);
+};
+$("mail").href = "mailto:" + MAIL;
+
+function daLink(){
+  const s = SCHEDE.find(x => x.id === location.hash.slice(1));
+  if (s && s !== attuale && !$("leva").disabled) { $("dove").value = $("cosa").value = ""; uscito("dove", s.r); uscito("cosa", s.c); filtra(); mostra(s); }
+}
+addEventListener("hashchange", daLink); daLink();
+</script>
+</body>
+</html>
